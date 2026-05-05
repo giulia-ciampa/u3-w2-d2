@@ -8,7 +8,7 @@ const CommentArea = function ({ asin }) {
     fetch("https://striveschool-api.herokuapp.com/api/comments/" + asin, {
       headers: {
         Authorization:
-          "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWYzNTgyY2YwNDIwZDAwMTUxNTVhYTYiLCJpYXQiOjE3Nzc1NTU1MDAsImV4cCI6MTc3ODc2NTEwMH0.sDMVpYOM-ttnCTK0CrR1dnXNmBGIKptgQ4iYEmJmqrs",
+          "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWZhMDhlYzU0YTMxNTAwMTU1OGIxYzciLCJpYXQiOjE3Nzc5OTM5NjQsImV4cCI6MTc3OTIwMzU2NH0.6Vg765ucdCFKmyy8RpZA_cA4SSdnEDXDXEIAxc8Ok-w",
       },
     })
       .then((response) => {
@@ -29,15 +29,16 @@ const CommentArea = function ({ asin }) {
 
   useEffect(() => {
     getRecensioni()
+    console.log("ASIN cambiato:", asin)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [asin])
 
   return (
     <>
       <Alert variant="danger">
-        {recensioni.map((rec) => {
+        {recensioni.map((rec, index) => {
           return (
-            <div className="mb-1" key={rec.elementId}>
+            <div className="mb-1" key={`${rec.comment}-${index}`}>
               <p className="m-0 fw-bold">Recensione:</p>
               <span>{rec.comment}</span>
               <p className="m-0 fw-bold">Voto:</p> <span>{rec.rate}</span>

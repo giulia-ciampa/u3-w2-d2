@@ -55,9 +55,8 @@ const BookList = function ({ libri }) {
                       <SingleBook
                         libro={libro} //{libro} è l'oggetto che arriva da filter e map.
                         //libro a sinistra è la props che viene passata al figlio SingleBook.
-                        selectedAsin={selectedAsin}
-                        changeSelectedAsin={setSelectedAsin}
-                        //nome della prop   aggiornamento dello state di BookList
+                        selectedAsin={selectedAsin} // nome della prop che il figlio riceve = {state del padre}
+                        changeSelectedAsin={setSelectedAsin} //nome della prop funzione che il figlio riceve = {stato del padre}
                       />
                     </Col>
                   )
